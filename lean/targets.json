@@ -24,6 +24,30 @@
           "value": "询问连通链图的 Seidel 商矩阵能否出现正、负特征值的计数不等，计数按代数重数进行。"
         }
       },
+      "review": {
+        "boundary_cases": "The target admits one run pair and singleton runs. Diagonal subtraction implements the zero at the vertex itself. Equal pair indices give cross-run adjacency, and zero characteristic roots enter neither strict count.",
+        "correspondence": {
+          "conclusion": "The required witness has different cardinalities for the strictly positive and strictly negative characteristic roots, with all repetitions retained.",
+          "correspondence": "The paper interleaves the zero and one runs. Lean groups them by symbol, a simultaneous reindexing that preserves the characteristic polynomial. The diagonal similarity on page 5 makes all roots real.",
+          "definitions": "Pages 2 and 4–5 define the alternating binary runs, the Seidel matrix and the quotient from the equitable run partition. The four Lean branches give the row sums into the corresponding column run.",
+          "hypotheses": "There is at least one zero–one run pair, and both lengths are positive natural numbers at every index. Their sum determines the graph order.",
+          "reviewer": "site-review-blui71YtQsgFIZSh6sF16JG-GMZ5KI_pLlOc-ycweTg",
+          "scope": "Problem 2.5 asks for unequal sign counts of the run quotient with multiplicity. Problem 2.9 concerns the total number of distinct eigenvalues of the full Seidel matrix. Conjecture 4.14 concerns its minimum energy and equality cases.",
+          "source_statement": "Problem 2.5 on page 7 of arXiv:2205.00310v1 asks whether some chain graph has unequal positive and negative eigenvalue counts in the Seidel quotient associated with its runs."
+        },
+        "dependencies": "The interpretation uses the paper’s binary encoding, equitable quotient and symmetric similarity, invariance under simultaneous reindexing, and Mathlib’s polynomial-root multiset.",
+        "domains": "The source uses finite connected chain graphs in their alternating binary representation. Lean uses natural-valued run lengths on a common finite index set and a real square quotient matrix.",
+        "evidence": {
+          "audit_sha256": "a29c5ffad8776ef5cfe8f4f913f8590e46d65bb4d073bb5fc1ffb5c3902bb0fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae1b030fcfdaf3dc04adc54681ae5e4c3d27cbe489be205c62f678e766d42253"
+        },
+        "nonvacuity": "One zero run and one one run, each of length one, give the graph on two adjacent vertices and an admissible two-row quotient. A witness must also satisfy the sign-count inequality.",
+        "preparer": "site-publication-cb103b09eece9c4569faab47575cb40e296e2e50",
+        "reviewer": "site-review-blui71YtQsgFIZSh6sF16JG-GMZ5KI_pLlOc-ycweTg",
+        "source_sha256": "07b88b0dfa8fce5e4a0ad875322b2daeb94b121250febeb2deaf9210052d1c18",
+        "target_digest": "55ee764e95bbc067c356e4abf2c12ca6d8751209639fd2c2a6b5f8b719153cb0"
+      },
       "source": {
         "authors": [
           "Santanu Mandal",
@@ -36,7 +60,7 @@
         "revision": "cb103b09eece9c4569faab47575cb40e296e2e50",
         "sha256": "07b88b0dfa8fce5e4a0ad875322b2daeb94b121250febeb2deaf9210052d1c18"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "55ee764e95bbc067c356e4abf2c12ca6d8751209639fd2c2a6b5f8b719153cb0"
     }
   }
