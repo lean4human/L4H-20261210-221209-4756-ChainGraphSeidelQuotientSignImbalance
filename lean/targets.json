@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221209-4756-ChainGraphSeidelQuotientSignImbalance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a connected chain graph $G$ for which the quotient $Q_S$ of its Seidel matrix with respect to the binary run partition has different numbers of strictly positive and strictly negative eigenvalues, counted with algebraic multiplicity?",
+          "title": "Positive and negative Seidel quotient eigenvalues of chain graphs",
+          "value": "Asks whether a connected chain graph can have an imbalance between the positive and negative eigenvalue counts of its Seidel quotient, counted with algebraic multiplicity."
+        },
+        "zh": {
+          "statement": "是否存在一个连通链图 $G$，使其 Seidel 矩阵按二进制游程划分得到的商矩阵 $Q_S$ 的严格正特征值个数与严格负特征值个数不等？特征值按代数重数计数。",
+          "title": "链图 Seidel 商矩阵的正负特征值计数",
+          "value": "询问连通链图的 Seidel 商矩阵能否出现正、负特征值的计数不等，计数按代数重数进行。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santanu Mandal",
+          "Ranjit Mehatari",
+          "Kinkar Chandra Das"
+        ],
+        "locator": "Problem 2.5, page 7, Section 2.1. The connected chain graph and Seidel matrix are defined on page 2. The run partition and its quotient matrix are given on pages 4–5.",
+        "path": "README.md",
+        "prior_credit": "Santanu Mandal, Ranjit Mehatari, and Kinkar Chandra Das posed Problem 2.5 and defined the Seidel quotient for the equitable run partition in the cited preprint.",
+        "revision": "cb103b09eece9c4569faab47575cb40e296e2e50",
+        "sha256": "07b88b0dfa8fce5e4a0ad875322b2daeb94b121250febeb2deaf9210052d1c18"
+      },
+      "state": "preparing",
+      "target_digest": "55ee764e95bbc067c356e4abf2c12ca6d8751209639fd2c2a6b5f8b719153cb0"
+    }
+  }
 }
