@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first zero run connects to all one runs, and the final one run connects to all zero runs. A single pair and singleton runs are allowed.",
+      "clause": "connected-chain-runs",
+      "conclusion": "Each admissible tuple defines a connected chain graph in the paper’s class, and each graph in that class has such a tuple.",
+      "definitions": "A zero run starts the string and a one run ends it. Each one vertex joins all earlier zero vertices, giving adjacency exactly when the zero-run index is at most the one-run index.",
+      "dependencies": "The paper’s construction on page 2 supplies this parametrization. From one-based paper indices to zero-based Lean indices the order is preserved.",
+      "hypotheses": "The pair count and run lengths are natural numbers at least one. Their total is the graph order, which is free in this question.",
+      "nonvacuity": "One run of each symbol, each of length one, gives the connected graph on two vertices and inhabits the domain of the existential.",
+      "quantifiers": "The existential chooses one run-pair count and two length functions, with positivity imposed at every finite index.",
+      "scope_and_credit": "The 2022 preprint by Mandal, Mehatari, and Das gives this domain on page 2 and uses it for the separately numbered Problem 2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton run has a zero diagonal quotient entry. Unequal same-symbol indices give the full column size.",
+      "clause": "same-symbol-quotient-entries",
+      "conclusion": "Each same-symbol row sum equals the column-run length minus one exactly when the two indices agree.",
+      "definitions": "A quotient entry sums one representative vertex row over a column run. Distinct vertices of the same symbol are nonadjacent and contribute one each.",
+      "dependencies": "The Seidel definition on page 2 and the equitable partition and matrix on pages 4–5 yield these row sums. The equality test implements the Kronecker delta.",
+      "hypotheses": "Each cell is nonempty by run positivity. The Seidel entry at the vertex itself is zero and the row sum is independent of the representative.",
+      "nonvacuity": "The single-pair graph gives one same-symbol diagonal entry for each of the two symbol classes.",
+      "quantifiers": "Both same-symbol formulas apply to every ordered pair of indices in their symbol class, including equal indices.",
+      "scope_and_credit": "The displayed quotient of Mandal, Mehatari, and Das on page 5 gives these entries. Lean expresses each same-symbol block by one indexed formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices give an edge and a negative sign in both orientations. A zero index greater than the one index gives a positive sign.",
+      "clause": "opposite-symbol-quotient-entries",
+      "conclusion": "The zero-to-one branch tests the row index against the column index. The one-to-zero branch tests the column index against the row index. Both scale by the column length.",
+      "definitions": "An opposite-symbol edge contributes minus one and a nonedge contributes plus one. The Seidel entry has this constant sign throughout the column run.",
+      "dependencies": "The signs follow from the adjacency rule and the Seidel definition on page 2. The matrix on page 5 uses identical column weights in interleaved order.",
+      "hypotheses": "Opposite-symbol runs consist of distinct vertices even when their numeric indices coincide. The positive column sizes give the magnitudes.",
+      "nonvacuity": "A single run pair exercises the equal-index cases. Two pairs allow a comparison between the second zero run and the first one run.",
+      "quantifiers": "The mixed formulas range over all ordered run indices. Each sign compares the zero index to the one index.",
+      "scope_and_credit": "The mixed entries use the quotient of Mandal, Mehatari, and Das on pages 4–5 of their 2022 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues remain repeated in the multiset. Any zero roots are excluded by both strict filters used in the following comparison.",
+      "clause": "real-characteristic-roots",
+      "conclusion": "The quotient is similar to a real symmetric matrix, so its characteristic polynomial splits over the reals and its root multiset contains every eigenvalue with its algebraic multiplicity.",
+      "definitions": "The diagonal uses the run sizes. Conjugating by its positive square root gives off-diagonal entries equal to the common sign times the square root of the product of the two sizes.",
+      "dependencies": "Page 5 gives the diagonal similarity. Simultaneous reindexing carries it to the grouped matrix in the Lean fragment whose roots are taken.",
+      "hypotheses": "Every diagonal weight is strictly positive. The quotient’s off-diagonal sign is symmetric in the two run cells.",
+      "nonvacuity": "With singleton runs the size diagonal is the identity and the quotient is already symmetric.",
+      "quantifiers": "The interpretation of the roots holds for every allowed run-pair count and every positive choice of lengths.",
+      "scope_and_credit": "The similarity of Mandal, Mehatari, and Das on page 5 explains why real characteristic roots suffice for the spectrum in Problem 2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is counted on neither side. Each repeated nonzero root contributes once for each occurrence in its corresponding multiset.",
+      "clause": "existential-strict-sign-imbalance",
+      "conclusion": "The two cardinalities must differ in either order. The Lean inequality expresses an affirmative answer to the existential question in the paper.",
+      "definitions": "The sign counts are the cardinalities of two filtered multisets of real characteristic roots. Filtering retains all instances of a repeated root.",
+      "dependencies": "Page 7 distinguishes the quotient’s total eigenvalue count from its distinct eigenvalue count. The diagonal similarity on page 5 supplies the real-root interpretation.",
+      "hypotheses": "Both counts use the same equitable quotient and the same admissible run data. Positivity and negativity are both strict.",
+      "nonvacuity": "One pair of singleton runs provides admissible data. The sign-count inequality is a further condition on a witness.",
+      "quantifiers": "The existential quantifier asks for one connected chain graph, encoded by its pair count and its two run-length functions.",
+      "scope_and_credit": "Problem 2.5 is the authors’ numbered question about the quotient. The preceding observation concerns distinct eigenvalues of the full Seidel matrix, and Problem 2.9 separately asks about their total number.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae1b030fcfdaf3dc04adc54681ae5e4c3d27cbe489be205c62f678e766d42253",
+  "repository": "lean4human/L4H-20261210-221209-4756-ChainGraphSeidelQuotientSignImbalance",
+  "reviewer_operation": "site-review-blui71YtQsgFIZSh6sF16JG-GMZ5KI_pLlOc-ycweTg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 2.5 is the separately numbered existential question at the end of Section 2.1. The clauses cover the connected positive-run encoding, all four equitable quotient entries, the reality and multiplicities of the characteristic roots, and the inequality between the two strictly signed counts. The preceding observation discusses distinct eigenvalues of the full matrix. Problem 2.5 instead explicitly concerns the counts of positive and negative eigenvalues of the quotient, whose total and distinct counts are distinguished on the same page. The Lean proposition preserves the affirmative direction and leaves the graph order free.",
+  "source_digest": "07b88b0dfa8fce5e4a0ad875322b2daeb94b121250febeb2deaf9210052d1c18",
+  "target_id": "proposition"
+}
